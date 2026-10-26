@@ -13,9 +13,7 @@ import { ToastProvider } from '@/providers/toast-provider';
 import { Toaster } from '@/registry/new-york-v4/ui/sonner';
 import '@/styles/animations.css';
 
-import type { Locale } from '@/types/locales';
 import { LocaleProvider } from '@/hooks/useLocale';
-import { Analytics } from '@/components/analytics';
 
 // Elegant serif font for headlines and hero text - sophisticated and premium
 const cormorant = Cormorant_Garamond({
@@ -48,7 +46,10 @@ const geistMono = localFont({
     weight: '100 900'
 });
 
+const SITE_URL = 'https://www.solace.com.tr';
+
 export const metadata: Metadata = {
+    metadataBase: new URL(SITE_URL),
     title: 'Solace | Teknolojiyi konuşma kolaylığında sunuyoruz',
     description:
         'Solace, akıllı mekanları sezgisel arkadaşlara dönüştürür. ENSI akıllı ev sistemi ve EMA fiziksel mekan AI\'ı ile konuşarak teknoloji kullanın.',
@@ -66,7 +67,7 @@ export const metadata: Metadata = {
 interface LocaleLayoutProps {
     children: ReactNode;
     params: Promise<{
-        locale: Locale;
+        locale: string;
     }>;
 }
 

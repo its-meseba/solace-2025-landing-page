@@ -5,12 +5,13 @@ import { Metadata } from 'next';
 
 interface GenerateMetadataProps {
     params: Promise<{
-        locale: Locale;
+        locale: string;
     }>;
 }
 
 export async function generateMetadata({ params }: GenerateMetadataProps): Promise<Metadata> {
-    const { locale } = await params;
+    const { locale: rawLocale } = await params;
+    const locale = rawLocale as Locale;
     const { hero, navigation } = solaceContent;
     const title = `${navigation.home[locale]} | ${hero.headline[locale]}`;
     const description = hero.description[locale];
@@ -49,7 +50,7 @@ export async function generateMetadata({ params }: GenerateMetadataProps): Promi
 
 interface PageProps {
     params: Promise<{
-        locale: Locale;
+        locale: string;
     }>;
 }
 
